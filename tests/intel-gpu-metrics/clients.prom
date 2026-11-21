@@ -1,0 +1,47 @@
+# HELP intel_gpu_engine_busy_percent Share of the sampling period the engine was busy.
+# TYPE intel_gpu_engine_busy_percent gauge
+intel_gpu_engine_busy_percent{engine="Render/3D"} 63.214508
+intel_gpu_engine_busy_percent{engine="Blitter"} 0.0
+intel_gpu_engine_busy_percent{engine="Video"} 38.004112
+intel_gpu_engine_busy_percent{engine="VideoEnhance"} 4.120557
+# HELP intel_gpu_engine_wait_percent Share of the sampling period the engine waited on a semaphore or event.
+# TYPE intel_gpu_engine_wait_percent gauge
+intel_gpu_engine_wait_percent{engine="Render/3D"} 1.50231
+intel_gpu_engine_wait_percent{engine="Blitter"} 0.0
+intel_gpu_engine_wait_percent{engine="Video"} 0.0
+intel_gpu_engine_wait_percent{engine="VideoEnhance"} 0.0
+# HELP intel_gpu_frequency_mhz GPU clock, as requested by the driver and as actually run.
+# TYPE intel_gpu_frequency_mhz gauge
+intel_gpu_frequency_mhz{type="requested"} 1203.581003
+intel_gpu_frequency_mhz{type="actual"} 1150.240185
+# HELP intel_gpu_rc6_percent Share of the sampling period the GPU spent in the RC6 power-saving state.
+# TYPE intel_gpu_rc6_percent gauge
+intel_gpu_rc6_percent 21.507912
+# HELP intel_gpu_power_watts Power draw of the GPU and of the whole CPU package (RAPL).
+# TYPE intel_gpu_power_watts gauge
+intel_gpu_power_watts{domain="gpu"} 6.418722
+intel_gpu_power_watts{domain="package"} 24.902231
+# HELP intel_gpu_imc_bandwidth_mibps Memory controller bandwidth, whole system, MiB/s.
+# TYPE intel_gpu_imc_bandwidth_mibps gauge
+intel_gpu_imc_bandwidth_mibps{direction="reads"} 2381.044521
+intel_gpu_imc_bandwidth_mibps{direction="writes"} 905.336817
+# HELP intel_gpu_interrupts_per_second GPU interrupts per second.
+# TYPE intel_gpu_interrupts_per_second gauge
+intel_gpu_interrupts_per_second 812.34876
+# HELP intel_gpu_client_busy_percent Engine busy share per process name, summed over its GPU clients.
+# TYPE intel_gpu_client_busy_percent gauge
+intel_gpu_client_busy_percent{name="ffmpeg",engine="Blitter"} 0.0
+intel_gpu_client_busy_percent{name="ffmpeg",engine="Render/3D"} 0.0
+intel_gpu_client_busy_percent{name="ffmpeg",engine="Video"} 38.004112
+intel_gpu_client_busy_percent{name="ffmpeg",engine="VideoEnhance"} 4.120557
+intel_gpu_client_busy_percent{name="gunicorn",engine="Blitter"} 0.0
+intel_gpu_client_busy_percent{name="gunicorn",engine="Render/3D"} 63.214507999999995
+intel_gpu_client_busy_percent{name="gunicorn",engine="Video"} 0.0
+intel_gpu_client_busy_percent{name="gunicorn",engine="VideoEnhance"} 0.0
+# HELP intel_gpu_client_memory_resident_bytes GPU buffer memory resident in system RAM per process name.
+# TYPE intel_gpu_client_memory_resident_bytes gauge
+intel_gpu_client_memory_resident_bytes{name="ffmpeg"} 33554432.0
+intel_gpu_client_memory_resident_bytes{name="gunicorn"} 335544320.0
+intel_gpu_client_memory_resident_bytes{name="new-client"} 4096.0
+# HELP intel_gpu_last_sample_timestamp_seconds Time of the last sample written; stale when the reader has stopped.
+# TYPE intel_gpu_last_sample_timestamp_seconds gauge

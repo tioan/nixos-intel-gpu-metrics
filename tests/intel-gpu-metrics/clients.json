@@ -1,0 +1,217 @@
+[
+{
+	"period": {
+		"duration": 15002.113304,
+		"unit": "ms"
+	},
+	"frequency": {
+		"requested": 1203.581003,
+		"actual": 1150.240185,
+		"unit": "MHz"
+	},
+	"interrupts": {
+		"count": 812.348760,
+		"unit": "irq/s"
+	},
+	"rc6": {
+		"value": 21.507912,
+		"unit": "%"
+	},
+	"power": {
+		"GPU": 6.418722,
+		"Package": 24.902231,
+		"unit": "W"
+	},
+	"imc-bandwidth": {
+		"reads": 2381.044521,
+		"writes": 905.336817,
+		"unit": "MiB/s"
+	},
+	"engines": {
+		"Render/3D": {
+			"busy": 63.214508,
+			"sema": 0.000000,
+			"wait": 1.502310,
+			"unit": "%"
+		},
+		"Blitter": {
+			"busy": 0.000000,
+			"sema": 0.000000,
+			"wait": 0.000000,
+			"unit": "%"
+		},
+		"Video": {
+			"busy": 38.004112,
+			"sema": 0.000000,
+			"wait": 0.000000,
+			"unit": "%"
+		},
+		"VideoEnhance": {
+			"busy": 4.120557,
+			"sema": 0.000000,
+			"wait": 0.000000,
+			"unit": "%"
+		}
+	},
+	"clients": {
+		"41": {
+			"name": ".gunicorn-wrapp",
+			"pid": "2211",
+			"memory": {
+				"system": {
+					"total": "402653184",
+					"shared": "0",
+					"resident": "268435456",
+					"purgeable": "0",
+					"active": "0"
+				}
+			},
+			"engine-classes": {
+				"Render/3D": {
+					"busy": "40.000000",
+					"unit": "%"
+				},
+				"Blitter": {
+					"busy": "0.000000",
+					"unit": "%"
+				},
+				"Video": {
+					"busy": "0.000000",
+					"unit": "%"
+				},
+				"VideoEnhance": {
+					"busy": "0.000000",
+					"unit": "%"
+				}
+			}
+		},
+		"42": {
+			"name": ".gunicorn-wrapp",
+			"pid": "2212",
+			"memory": {
+				"system": {
+					"total": "134217728",
+					"shared": "0",
+					"resident": "67108864",
+					"purgeable": "0",
+					"active": "0"
+				}
+			},
+			"engine-classes": {
+				"Render/3D": {
+					"busy": "23.214508",
+					"unit": "%"
+				},
+				"Blitter": {
+					"busy": "0.000000",
+					"unit": "%"
+				},
+				"Video": {
+					"busy": "0.000000",
+					"unit": "%"
+				},
+				"VideoEnhance": {
+					"busy": "0.000000",
+					"unit": "%"
+				}
+			}
+		},
+		"57": {
+			"name": "ffmpeg",
+			"pid": "3080",
+			"memory": {
+				"system": {
+					"total": "50331648",
+					"shared": "0",
+					"resident": "33554432",
+					"purgeable": "0",
+					"active": "0"
+				}
+			},
+			"engine-classes": {
+				"Render/3D": {
+					"busy": "0.000000",
+					"unit": "%"
+				},
+				"Blitter": {
+					"busy": "0.000000",
+					"unit": "%"
+				},
+				"Video": {
+					"busy": "38.004112",
+					"unit": "%"
+				},
+				"VideoEnhance": {
+					"busy": "4.120557",
+					"unit": "%"
+				}
+			}
+		},
+		"60": {
+			"name": "new-client",
+			"pid": "3101",
+			"memory": {
+				"system": {
+					"total": "4096",
+					"shared": "0",
+					"resident": "4096",
+					"purgeable": "0",
+					"active": "0"
+				}
+			}
+		}
+	}
+},
+{
+	"period": {
+		"duration": 14998.020511,
+		"unit": "ms"
+	},
+	"frequency": {
+		"requested": 0.000000,
+		"actual": 0.000000,
+		"unit": "MHz"
+	},
+	"interrupts": {
+		"count": 0.000000,
+		"unit": "irq/s"
+	},
+	"rc6": {
+		"value": 100.000000,
+		"unit": "%"
+	},
+	"power": {
+		"GPU": 0.000031,
+		"Package": 9.102244,
+		"unit": "W"
+	},
+	"engines": {
+		"Render/3D": {
+			"busy": 0.000000,
+			"sema": 0.000000,
+			"wait": 0.000000,
+			"unit": "%"
+		},
+		"Blitter": {
+			"busy": 0.000000,
+			"sema": 0.000000,
+			"wait": 0.000000,
+			"unit": "%"
+		},
+		"Video": {
+			"busy": 0.000000,
+			"sema": 0.000000,
+			"wait": 0.000000,
+			"unit": "%"
+		},
+		"VideoEnhance": {
+			"busy": 0.000000,
+			"sema": 0.000000,
+			"wait": 0.000000,
+			"unit": "%"
+		}
+	},
+	"clients": {
+
+	}
+}
