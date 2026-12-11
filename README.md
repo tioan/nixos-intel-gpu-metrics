@@ -14,16 +14,18 @@ All names start with `metricPrefix` (default `intel_gpu_`).
 
 | Metric | Labels | Meaning |
 |---|---|---|
-| `engine_busy_percent` | `engine` | share of the period the engine was busy (Render/3D, Video, VideoEnhance, Blitter, ...) |
-| `engine_wait_percent` | `engine` | share of the period it waited on a semaphore or event |
-| `frequency_mhz` | `type` | GPU clock, `requested` and `actual` |
-| `rc6_percent` | | time in the RC6 power-saving state |
+| `engine_busy_ratio` | `engine` | share of the period the engine was busy, 0–1 (Render/3D, Video, VideoEnhance, Blitter, ...) |
+| `engine_wait_ratio` | `engine` | share of the period it waited on a semaphore or event, 0–1 |
+| `frequency_hertz` | `type` | GPU clock, `requested` and `actual` |
+| `rc6_ratio` | | share of the period in the RC6 power-saving state, 0–1 |
 | `power_watts` | `domain` | `gpu` and `package` (RAPL) |
 | `interrupts_per_second` | | GPU interrupts |
-| `imc_bandwidth_mibps` | `direction` | memory controller `reads`/`writes`, where the uncore PMU offers it |
-| `client_busy_percent` | `name`, `engine` | engine load per process name, summed over its clients |
+| `imc_bandwidth_bytes_per_second` | `direction` | memory controller `reads`/`writes`, where the uncore PMU offers it |
+| `client_busy_ratio` | `name`, `engine` | engine load per process name, summed over its clients (0–1 per client) |
 | `client_memory_resident_bytes` | `name` | GPU buffers in system RAM per process name |
 | `last_sample_timestamp_seconds` | | time of the last sample; stale means the bridge is down |
+
+Names and units follow the [Prometheus naming conventions](https://prometheus.io/docs/practices/naming/): intel_gpu_top's percent, MHz and MiB/s are converted to ratios, hertz and bytes per second. Version 0.2.0 renamed them; see [CHANGELOG.md](CHANGELOG.md).
 
 Process names instead of pids keep the series stable across restarts. NixOS wrapper names (`.gunicorn-wrapped`, cut to 15 characters by the kernel) are reduced to the program name.
 
@@ -32,7 +34,7 @@ Process names instead of pids keep the series stable across restarts. NixOS wrap
 ```nix
 {
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-  inputs.intel-gpu-metrics.url = "github:tioan/nixos-intel-gpu-metrics/v0.1.0";
+  inputs.intel-gpu-metrics.url = "github:tioan/nixos-intel-gpu-metrics/v0.2.0";
   inputs.intel-gpu-metrics.inputs.nixpkgs.follows = "nixpkgs";
 
   outputs = { nixpkgs, intel-gpu-metrics, ... }: {

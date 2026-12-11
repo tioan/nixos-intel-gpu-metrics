@@ -52,10 +52,10 @@ pkgs.testers.runNixOSTest {
         # (SIGPIPE) under pipefail.
         scrape = "curl -sf -o /tmp/metrics http://127.0.0.1:9100/metrics"
         machine.wait_until_succeeds(
-            f"{scrape} && grep -qx 'intel_gpu_rc6_percent 99.999995' /tmp/metrics", timeout=60
+            f"{scrape} && grep -qx 'intel_gpu_rc6_ratio 0.99999995' /tmp/metrics", timeout=60
         )
         machine.succeed(
-            "grep -qx 'intel_gpu_engine_busy_percent{engine=\"Render/3D\"} 0' /tmp/metrics",
+            "grep -qx 'intel_gpu_engine_busy_ratio{engine=\"Render/3D\"} 0' /tmp/metrics",
             "grep -qx 'node_textfile_scrape_error 0' /tmp/metrics",
         )
 

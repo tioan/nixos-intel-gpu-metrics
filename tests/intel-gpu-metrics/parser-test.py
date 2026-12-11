@@ -96,10 +96,10 @@ want = "intel_gpu_power_watts{domain=\"package\"} 8.077997\n"
 text = wait_for(out, lambda t: want in t, "idle, last sample")
 finish(proc, "idle")
 for line in [
-    'intel_gpu_engine_busy_percent{engine="Render/3D"} 0.0',
-    'intel_gpu_engine_busy_percent{engine="VideoEnhance"} 0.0',
-    "intel_gpu_rc6_percent 99.999995",
-    'intel_gpu_frequency_mhz{type="actual"} 0.0',
+    'intel_gpu_engine_busy_ratio{engine="Render/3D"} 0.0',
+    'intel_gpu_engine_busy_ratio{engine="VideoEnhance"} 0.0',
+    "intel_gpu_rc6_ratio 0.99999995",
+    'intel_gpu_frequency_hertz{type="actual"} 0.0',
 ]:
     if line + "\n" not in text:
         fail(f"idle: missing {line!r}")
@@ -118,7 +118,7 @@ out = os.path.join(WORK, "clients.prom")
 proc = start(out)
 first, second = samples("clients.json")[:2]
 feed(proc, first)
-text = wait_for(out, lambda t: "client_busy_percent" in t, "clients, first sample")
+text = wait_for(out, lambda t: "client_busy_ratio" in t, "clients, first sample")
 got = "".join(l for l in text.splitlines(True) if not l.startswith(TIMESTAMP))
 expected = open(os.path.join(FIXTURES, "clients.prom")).read()
 if got != expected:
@@ -127,7 +127,7 @@ if TIMESTAMP not in text:
     fail("clients: no timestamp line")
 promtool(out)
 feed(proc, second)
-text = wait_for(out, lambda t: "intel_gpu_rc6_percent 100.0\n" in t, "clients, second sample")
+text = wait_for(out, lambda t: "intel_gpu_rc6_ratio 1.0\n" in t, "clients, second sample")
 if "client_" in text:
     fail("clients: series of clients that are gone stayed")
 finish(proc, "clients")

@@ -9,14 +9,14 @@
 # seconds, and intel-gpu-metrics.py rewrites intel-gpu.prom in `directory`
 # after each one. Names start with `metricPrefix` (default "intel_gpu_"):
 #
-#   <prefix>engine_busy_percent{engine}          Render/3D, Video, VideoEnhance, Blitter, ...
-#   <prefix>engine_wait_percent{engine}
-#   <prefix>frequency_mhz{type}                  requested / actual
-#   <prefix>rc6_percent                          time in the power-saving state
+#   <prefix>engine_busy_ratio{engine}            Render/3D, Video, VideoEnhance, Blitter, ...
+#   <prefix>engine_wait_ratio{engine}
+#   <prefix>frequency_hertz{type}                requested / actual
+#   <prefix>rc6_ratio                            time in the power-saving state
 #   <prefix>power_watts{domain}                  gpu / package (RAPL)
 #   <prefix>interrupts_per_second
-#   <prefix>imc_bandwidth_mibps{direction}       only where the uncore PMU offers it
-#   <prefix>client_busy_percent{name,engine}     per process name (an ML server, ffmpeg)
+#   <prefix>imc_bandwidth_bytes_per_second{direction}  only where the uncore PMU offers it
+#   <prefix>client_busy_ratio{name,engine}       per process name (an ML server, ffmpeg)
 #   <prefix>client_memory_resident_bytes{name}   GPU buffers in system RAM
 #   <prefix>last_sample_timestamp_seconds        stale = the bridge is down
 #

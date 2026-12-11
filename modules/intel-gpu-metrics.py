@@ -22,6 +22,11 @@ TMP = OUT + ".tmp"
 PREFIX = sys.argv[2] if len(sys.argv) > 2 else "intel_gpu_"
 MAX_BACKLOG = 1 << 20  # bytes of unparsed input before giving up
 
+# intel_gpu_top units -> base units.
+PERCENT = 0.01
+MHZ = 1e6
+MIB = 1 << 20
+
 # NixOS wraps many programs, so the comm of the process is ".name-wrapped",
 # cut to 15 characters (".gunicorn-wrapp"). Strip both so the label says
 # what runs; per-name sums keep the series stable across restarts (a pid
@@ -48,8 +53,12 @@ def num(value):
 def render(s):
     lines = []
 
-    def family(name, kind, help_text, samples):
-        samples = [(labels, v) for labels, v in samples if v is not None]
+    def family(name, kind, help_text, samples, scale=None):
+        # scale converts intel_gpu_top's units (percent, MHz, MiB/s) to the
+        # base units Prometheus names call for; rounded to 10 decimals so
+        # the float product does not print as 0.6321450799999999.
+        samples = [(labels, v if scale is None else round(v * scale, 10))
+                   for labels, v in samples if v is not None]
         if not samples:
             return
         name = PREFIX + name
@@ -62,23 +71,23 @@ def render(s):
             lines.append(f"{name}{{{lbl}}} {value}" if lbl else f"{name} {value}")
 
     engines = s.get("engines", {})
-    family("engine_busy_percent", "gauge",
-           "Share of the sampling period the engine was busy.",
-           [({"engine": e}, num(v.get("busy"))) for e, v in engines.items()])
-    family("engine_wait_percent", "gauge",
-           "Share of the sampling period the engine waited on a semaphore or event.",
-           [({"engine": e}, num(v.get("wait"))) for e, v in engines.items()])
+    family("engine_busy_ratio", "gauge",
+           "Share of the sampling period the engine was busy (0-1).",
+           [({"engine": e}, num(v.get("busy"))) for e, v in engines.items()], PERCENT)
+    family("engine_wait_ratio", "gauge",
+           "Share of the sampling period the engine waited on a semaphore or event (0-1).",
+           [({"engine": e}, num(v.get("wait"))) for e, v in engines.items()], PERCENT)
     freq = s.get("frequency", {})
-    family("frequency_mhz", "gauge", "GPU clock, as requested by the driver and as actually run.",
-           [({"type": t}, num(freq.get(t))) for t in ("requested", "actual")])
-    family("rc6_percent", "gauge", "Share of the sampling period the GPU spent in the RC6 power-saving state.",
-           [({}, num(s.get("rc6", {}).get("value")))])
+    family("frequency_hertz", "gauge", "GPU clock, as requested by the driver and as actually run.",
+           [({"type": t}, num(freq.get(t))) for t in ("requested", "actual")], MHZ)
+    family("rc6_ratio", "gauge", "Share of the sampling period the GPU spent in the RC6 power-saving state (0-1).",
+           [({}, num(s.get("rc6", {}).get("value")))], PERCENT)
     power = s.get("power", {})
     family("power_watts", "gauge", "Power draw of the GPU and of the whole CPU package (RAPL).",
            [({"domain": d.lower()}, num(power.get(d))) for d in ("GPU", "Package")])
     imc = s.get("imc-bandwidth", {})
-    family("imc_bandwidth_mibps", "gauge", "Memory controller bandwidth, whole system, MiB/s.",
-           [({"direction": d}, num(imc.get(d))) for d in ("reads", "writes")])
+    family("imc_bandwidth_bytes_per_second", "gauge", "Memory controller bandwidth, whole system.",
+           [({"direction": d}, num(imc.get(d))) for d in ("reads", "writes")], MIB)
     family("interrupts_per_second", "gauge", "GPU interrupts per second.",
            [({}, num(s.get("interrupts", {}).get("count")))])
 
@@ -92,9 +101,9 @@ def render(s):
         resident = num(client.get("memory", {}).get("system", {}).get("resident"))
         if resident is not None:
             memory[name] = memory.get(name, 0.0) + resident
-    family("client_busy_percent", "gauge",
-           "Engine busy share per process name, summed over its GPU clients.",
-           [({"name": n, "engine": e}, v) for (n, e), v in sorted(busy.items())])
+    family("client_busy_ratio", "gauge",
+           "Engine busy share per process name, summed over its GPU clients (0-1 per client).",
+           [({"name": n, "engine": e}, v) for (n, e), v in sorted(busy.items())], PERCENT)
     family("client_memory_resident_bytes", "gauge",
            "GPU buffer memory resident in system RAM per process name.",
            [({"name": n}, v) for n, v in sorted(memory.items())])
